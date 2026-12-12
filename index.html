@@ -58,13 +58,14 @@ h2.script{font-size:29px}
 
 .err{display:none;align-items:center;gap:10px;background:#fff;border:2px solid rgba(242,86,143,.30);border-radius:18px;padding:10px 12px;box-shadow:0 10px 24px rgba(242,86,143,.14);width:100%;max-width:330px;text-align:right}
 .err.on{display:flex;animation:pop .3s both}
-.err .err-img{width:52px;height:52px;border-radius:12px;background-size:cover;background-position:center;flex:none}
+.err .err-img{width:52px;height:52px;border-radius:12px;flex:none;background-size:cover;background-position:center}
+.kitty-card .kitty-img{width:100%;height:100%;border-radius:18px;background-size:cover;background-position:center}
 .err b{display:block;font-size:14px;color:var(--pinkd)}
 .err span{font-size:12.5px;color:var(--grey);line-height:1.6}
 
 .kitty-card{width:168px;height:168px;border-radius:24px;background:#fff;padding:8px;box-shadow:0 16px 34px rgba(242,86,143,.22);animation:floaty 5s ease-in-out infinite}
-.kitty-card .kitty-img{width:100%;height:100%;border-radius:18px;background-size:cover;background-position:center}
-.greet{font-family:var(--serif);font-style:italic;font-weight:700;font-size:34px;line-height:1.5;color:var(--ink);margin:0}
+.kitty-card img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.greet{font-family:var(--script);font-weight:700;font-size:32px;line-height:1.5;color:var(--ink);margin:0}
 .greet em{display:block;font-family:var(--script);font-style:normal;color:var(--pink);font-size:38px;line-height:1.4}
 
 .gifts{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:330px}
@@ -78,7 +79,7 @@ h2.script{font-size:29px}
 .ph:nth-child(odd){transform:rotate(-1.4deg)}
 .ph:nth-child(even){transform:rotate(1.6deg)}
 .ph .im{position:relative;border-radius:11px;overflow:hidden;aspect-ratio:3/4;background:#FFE7F0}
-.ph .ph-img{display:block}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph .hb{position:absolute;inset-inline-start:9px;top:9px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--pink);box-shadow:0 4px 10px rgba(0,0,0,.10)}
 .ph .cap{font-family:var(--script);font-size:16px;color:var(--pinkd);padding:9px 4px 8px}
 
