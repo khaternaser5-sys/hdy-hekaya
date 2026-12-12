@@ -137,7 +137,7 @@ h2.script{font-size:29px}
         <rect x="4" y="10" width="16" height="11" rx="3.2"/><path d="M8 10V7.2a4 4 0 0 1 8 0V10"/><path d="M12 14.6v2.6"/>
       </svg>
       <h1 class="script">اكتبي تاريخ يخصنا</h1>
-      <p class="sub">تاريخ محدش يعرفه غيرنا ♡</p>
+      <p class="sub" id="lockSub">تاريخ محدش يعرفه غيرنا ♡</p>
       <div class="digits" id="digits">
         <input type="tel" inputmode="numeric" maxlength="1" aria-label="الرقم الأول" autocomplete="off">
         <input type="tel" inputmode="numeric" maxlength="1" aria-label="الرقم الثاني" autocomplete="off">
@@ -149,14 +149,14 @@ h2.script{font-size:29px}
         <div><b>مش التاريخ ده يا حبيبتي ♡</b><span>فكري كويس… اليوم اللي بدأنا فيه الحكاية.</span></div>
       </div>
       <button class="pill fill" id="unlock">افتحي الهدية ♡</button>
-      <p class="hint">للتجربة: ١٢٠٩</p>
+      <p class="hint" id="hint"></p>
     </section>
 
     <!-- ٢. أهلاً -->
     <section class="screen" id="s-hello">
       <div class="kitty-card"><div class="kitty-img"></div></div>
       <p class="greet">أهلاً<em>يا حبيبتي!</em></p>
-      <p class="sub">تحبي تفتحي هديتك؟</p>
+      <p class="sub" id="helloSub">تحبي تفتحي هديتك؟</p>
       <button class="pill fill" id="yes">أيوه طبعاً</button>
       <button class="pill ghost" id="no">لا شكراً</button>
     </section>
@@ -164,7 +164,7 @@ h2.script{font-size:29px}
     <!-- ٣. قائمة الهدايا -->
     <section class="screen" id="s-menu">
       <h2 class="script">اختاري هديتك</h2>
-      <p class="sub">واحدة واحدة… براحتك ↓</p>
+      <p class="sub" id="menuSub">واحدة واحدة… براحتك ↓</p>
       <div class="gifts">
         <button class="gift" data-go="s-mem">
           <span class="ic"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l4.5-4.2a2 2 0 0 1 2.7 0L20 20"/></svg></span>
@@ -190,7 +190,7 @@ h2.script{font-size:29px}
     <!-- ٤. ذكرياتنا -->
     <section class="screen" id="s-mem">
       <h2 class="script">ذكرياتنا</h2>
-      <p class="sub">لحظات صغيرة… بقت أحلى أيامي</p>
+      <p class="sub" id="memSub">لحظات صغيرة… بقت أحلى أيامي</p>
       <div class="photos">
         <figure class="ph">
           <div class="im"><div class="ph-img ph1"></div><span class="hb"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 21s-7.5-4.7-9.3-9.2C1.3 8 3.4 4.5 6.9 4.5c2 0 3.6 1.1 4.5 2.6.9-1.5 2.5-2.6 4.5-2.6 3.5 0 5.6 3.5 4.2 7.3C19.5 16.3 12 21 12 21z"/></svg></span></div>
@@ -211,7 +211,7 @@ h2.script{font-size:29px}
 
     <!-- ٥. أغنيتنا -->
     <section class="screen" id="s-song">
-      <p class="sub" style="margin-bottom:0">الأغنية دي بتفكرني بيكي دايماً</p>
+      <p class="sub" id="songSub" style="margin-bottom:0">الأغنية دي بتفكرني بيكي دايماً</p>
       <div class="album" id="album">
         <div class="disc">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-9.3-9.2C1.3 8 3.4 4.5 6.9 4.5c2 0 3.6 1.1 4.5 2.6.9-1.5 2.5-2.6 4.5-2.6 3.5 0 5.6 3.5 4.2 7.3C19.5 16.3 12 21 12 21z"/></svg>
@@ -221,10 +221,11 @@ h2.script{font-size:29px}
         <button class="playbtn" id="play" aria-label="تشغيل">
           <svg id="playicon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
         </button>
-        <p class="stitle">أغنيتنا</p>
-        <p class="sfor">ليكي إنتي</p>
+        <p class="stitle" id="songTitle">أغنيتنا</p>
+        <p class="sfor" id="songFor">ليكي إنتي</p>
         <div class="bar"><i id="prog"></i></div>
-        <p class="lyrics">كل كلمة فيها بتشبهنا ♡</p>
+        <p class="lyrics" id="songNote">كل كلمة فيها بتشبهنا ♡</p>
+        <p class="sub" id="songMissing" style="display:none;max-width:280px;margin-top:8px;font-size:12.5px"></p>
       </div>
       <hr class="dots2">
       <button class="pill small" data-back="s-menu">رجوع للهدايا</button>
@@ -234,11 +235,8 @@ h2.script{font-size:29px}
     <section class="screen" id="s-letter">
       <span class="ptitle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-9.3-9.2C1.3 8 3.4 4.5 6.9 4.5c2 0 3.6 1.1 4.5 2.6.9-1.5 2.5-2.6 4.5-2.6 3.5 0 5.6 3.5 4.2 7.3C19.5 16.3 12 21 12 21z"/></svg>رسالة حب</span>
       <div class="paper">
-        <p>نور،<br>
-        لو الدنيا بتتقاس بالحاجات الحلوة، فأنا أكتر واحد غني، لأني عرفتك.<br>
-        بتضحكي على أتفه حاجة، وبتزعلي بسرعة وبترجعي أسرع، وكل حاجة فيكي بتعمل فرق في يومي.<br>
-        كل سنة وإنتي حبيبتي، وكل يوم معاكي أحلى من اللي قبله.</p>
-        <p class="sig">— اللي بيحبك</p>
+        <p id="letterBody">إيمان،<br>لو الدنيا بتتقاس بالحاجات الحلوة، فأنا أكتر واحد غني، لأني عرفتك.</p>
+        <p class="sig" id="letterSig">— اللي بيحبك</p>
       </div>
       <hr class="dots2">
       <button class="pill small" data-back="s-menu">رجوع للهدايا</button>
@@ -246,8 +244,8 @@ h2.script{font-size:29px}
 
     <!-- ٧. ورد افتراضي -->
     <section class="screen" id="s-flowers">
-      <h2 class="script">ورد ليكي</h2>
-      <p class="sub">ورد بيفضل من غير ما يدبل ♡</p>
+      <h2 class="script" id="flowersTitle">ورد ليكي</h2>
+      <p class="sub" id="flowersSub">ورد بيفضل من غير ما يدبل ♡</p>
       <div class="bouquet">
         <div class="glowring"></div>
         <svg viewBox="0 0 200 230" fill="none">
@@ -297,7 +295,7 @@ h2.script{font-size:29px}
           </g>
         </svg>
       </div>
-      <p class="sub" style="max-width:280px">مش ورد بيتدبل… ده ورد كل ما تفتحيه يفضل زي ما هو، ومعاه نفس الكلمة: بحبك.</p>
+      <p class="sub" id="flowersNote" style="max-width:280px">مش ورد بيتدبل… ده ورد كل ما تفتحيه يفضل زي ما هو، ومعاه نفس الكلمة: بحبك.</p>
       <hr class="dots2">
       <button class="pill small" data-back="s-menu">رجوع للهدايا</button>
     </section>
@@ -308,10 +306,71 @@ h2.script{font-size:29px}
 <button class="fab" id="fab" aria-label="موسيقى">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18.2a2.6 2.6 0 1 1-2.6-2.6c.35 0 .7.07 1 .2V6.1l9.2-2v9.6a2.6 2.6 0 1 1-2.6-2.6c.35 0 .7.07 1 .2V7.4L9.9 8.6v9.6z"/></svg>
 </button>
+<script src="config.js"></script>
 <script>
 (function(){
   "use strict";
-  var PW = "1209";
+
+  /* ==========================================================
+     كل المحتوى بييجي من config.js — مش محتاج تعدّل هنا.
+     ========================================================== */
+  var C = window.HD || {};
+  var T = C.texts || {};
+  var S = C.song || {};
+  var L = C.letter || {};
+  var PW = String(C.password || "1209");
+
+  function setTxt(id, v){
+    if(v === undefined || v === null || v === "") return;
+    var el = document.getElementById(id);
+    if(el) el.textContent = v;
+  }
+
+  /* نصوص الشاشات */
+  setTxt('lockSub', T.lockSub);
+  setTxt('helloSub', T.helloSub);
+  setTxt('menuSub', T.menuSub);
+  setTxt('memSub', T.memSub);
+  setTxt('songSub', T.songSub);
+  setTxt('songTitle', S.title);
+  setTxt('songFor', S.forLine);
+  setTxt('songNote', S.note);
+  setTxt('flowersTitle', T.flowersTitle);
+  setTxt('flowersSub', T.flowersSub);
+  setTxt('flowersNote', T.flowersNote);
+
+  /* التلميح */
+  var hintEl = document.getElementById('hint');
+  if(hintEl){
+    if(C.hint === "" || C.hint === undefined){ hintEl.style.display = 'none'; }
+    else { hintEl.textContent = C.hint; }
+  }
+
+  /* الصور والكابشنز */
+  (function(){
+    var imgs = document.querySelectorAll('.ph-img');
+    var caps = document.querySelectorAll('.cap');
+    (C.photos || []).forEach(function(p, i){
+      if(!p) return;
+      if(p.src && imgs[i]) imgs[i].style.backgroundImage = 'url("' + p.src + '")';
+      if(p.cap && caps[i]) caps[i].textContent = p.cap;
+    });
+  })();
+
+  /* الرسالة */
+  (function(){
+    var body = document.getElementById('letterBody');
+    if(body && L.lines && L.lines.length){
+      var html = (L.greeting ? L.greeting : '') ;
+      html += (html ? '<br>' : '') + L.lines.join('<br>');
+      body.innerHTML = html;
+    } else if(body && L.greeting){
+      body.innerHTML = L.greeting;
+    }
+    var sig = document.getElementById('letterSig');
+    if(sig && L.sig) sig.textContent = L.sig;
+  })();
+
   var flash = document.getElementById('flash');
   var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
 
@@ -405,82 +464,75 @@ h2.script{font-size:29px}
     g.parentNode.replaceChild(c, g);
   }
 
-  /* ---------- الموسيقى ---------- */
-  var ctx = null, master = null, loopTimer = null, playing = false, padOsc = null;
-  var melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46];
-  var step = 0;
+  /* ---------- الأغنية ----------
+     لو song.src في config.js فيه ملف، بيشتغل هو.
+     لو فاضي: مفيش أي صوت، والزرار بيقول إن الأغنية لسه مش مرفوعة.
+  */
+  var prog = document.getElementById('prog');
+  var playBtn = document.getElementById('play');
+  var fab = document.getElementById('fab');
+  var album = document.getElementById('album');
+  var missing = document.getElementById('songMissing');
+  var src = (S.src || '').trim();
+  var audio = null, playing = false;
 
-  function initAudio(){
-    if(ctx) return;
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if(!AC) return;
-    ctx = new AC();
-    master = ctx.createGain();
-    master.gain.value = 0.0;
-    master.connect(ctx.destination);
-  }
-  function note(freq, t, dur, gain){
-    var o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = 'triangle'; o.frequency.value = freq;
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(gain, t + 0.03);
-    g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
-    o.connect(g); g.connect(master);
-    o.start(t); o.stop(t + dur + 0.05);
-  }
-  function tick(){
-    if(!ctx) return;
-    var t = ctx.currentTime + 0.02;
-    note(melody[step % melody.length], t, 1.1, 0.16);
-    if(step % 4 === 0) note(melody[step % melody.length] / 4, t, 2.2, 0.10);
-    step++;
-  }
-  function startMusic(){
-    initAudio();
-    if(!ctx) return;
-    if(ctx.state === 'suspended') ctx.resume();
-    playing = true;
-    master.gain.cancelScheduledValues(ctx.currentTime);
-    master.gain.linearRampToValueAtTime(0.55, ctx.currentTime + 0.9);
-    tick();
-    loopTimer = setInterval(tick, 480);
-    document.getElementById('fab').classList.add('on');
-    document.getElementById('album').classList.add('playing');
-    setPlayIcon(true);
-  }
-  function stopMusic(){
-    playing = false;
-    if(loopTimer){ clearInterval(loopTimer); loopTimer = null; }
-    if(ctx && master){
-      master.gain.cancelScheduledValues(ctx.currentTime);
-      master.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.4);
-    }
-    document.getElementById('fab').classList.remove('on');
-    document.getElementById('album').classList.remove('playing');
-    setPlayIcon(false);
-  }
   function setPlayIcon(isPlaying){
-    document.getElementById('playicon').innerHTML = isPlaying
+    var ic = document.getElementById('playicon');
+    if(!ic) return;
+    ic.innerHTML = isPlaying
       ? '<rect x="7" y="5.5" width="3.6" height="13" rx="1.2"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1.2"/>'
       : '<path d="M8 5.5v13l11-6.5z"/>';
   }
-  document.getElementById('fab').addEventListener('click', function(){
-    playing ? stopMusic() : startMusic();
-  });
-  document.getElementById('play').addEventListener('click', function(){
-    playing ? stopMusic() : startMusic();
-  });
+  function setPlaying(v){
+    playing = v;
+    if(fab) fab.classList.toggle('on', v);
+    if(album) album.classList.toggle('playing', v);
+    setPlayIcon(v);
+  }
+  function showMissing(){
+    setPlaying(false);
+    if(prog) prog.style.width = '0%';
+    if(missing){
+      missing.style.display = 'block';
+      missing.textContent = S.missingNote || 'الأغنية لسه مش مرفوعة';
+    }
+    if(playBtn) playBtn.classList.add('off');
+  }
+  function updateProg(){
+    if(!audio || !prog) return;
+    var d = audio.duration;
+    if(!d || !isFinite(d)) return;
+    prog.style.width = Math.min(100, (audio.currentTime / d) * 100).toFixed(1) + '%';
+  }
+  if(src){
+    audio = new Audio();
+    audio.src = src;
+    audio.preload = 'auto';
+    audio.addEventListener('timeupdate', updateProg);
+    audio.addEventListener('ended', function(){ setPlaying(false); if(prog) prog.style.width = '0%'; });
+    audio.addEventListener('error', showMissing);
+    if(missing) missing.style.display = 'none';
+  } else {
+    showMissing();
+  }
 
-  /* شريط التقدم */
-  var prog = document.getElementById('prog'), p = 0;
-  setInterval(function(){
-    if(playing){ p = (p + 0.7) % 100; }
-    prog.style.width = p + '%';
-  }, 250);
+  function toggle(){
+    if(!audio){ showMissing(); return; }
+    if(playing){
+      audio.pause();
+      setPlaying(false);
+    } else {
+      var pr = audio.play();
+      if(pr && pr.catch) pr.catch(function(){ showMissing(); });
+      setPlaying(true);
+      if(missing) missing.style.display = 'none';
+    }
+  }
+  if(fab) fab.addEventListener('click', toggle);
+  if(playBtn) playBtn.addEventListener('click', toggle);
 
-  /* ---------- دخول تلقائي للشاشة الأولى ---------- */
   document.addEventListener('visibilitychange', function(){
-    if(document.hidden && playing) stopMusic();
+    if(document.hidden && audio && playing){ audio.pause(); setPlaying(false); }
   });
 })();
 </script>
