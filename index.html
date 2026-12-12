@@ -431,7 +431,15 @@ h2.script{font-size:29px}
   document.getElementById('unlock').addEventListener('click', check);
 
   /* ---------- أهلاً ---------- */
-  document.getElementById('yes').addEventListener('click', function(){ go('s-menu'); });
+  document.getElementById('yes').addEventListener('click', function(){
+    go('s-menu');
+    /* أول ضغطة من الزوار = سماح المتصفح بالصوت، فبنبدأ الأغنية هنا */
+    if(audio){
+      var pr = audio.play();
+      if(pr && pr.catch) pr.catch(function(){});
+      setPlaying(true);
+    }
+  });
 
   var noBtn = document.getElementById('no');
   var dodgeWords = ['لا شكراً','مش متأكدة؟','جرّبي تاني…','مش هتسيبيني','خلاص… أيوه'];
