@@ -29,7 +29,7 @@ window.HD = {
     artist: "عمرو دياب",
     forLine: "ليكي إنتي",
     note: "كل كلمة فيها بتشبهنا ♡",
-    src: "",                   // مثال: "song.mp3"
+    src: "assets/song.mp3",     // الملف جوه فولدر assets
     missingNote: "الأغنية لسه مش مرفوعة — ابعتها وأنا أحطها في دقيقة"
   },
 
