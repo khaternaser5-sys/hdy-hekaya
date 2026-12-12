@@ -433,10 +433,8 @@ h2.script{font-size:29px}
   /* ---------- أهلاً ---------- */
   document.getElementById('yes').addEventListener('click', function(){
     go('s-menu');
-    /* أول ضغطة من الزوار = سماح المتصفح بالصوت، فبنبدأ الأغنية هنا */
-    if(audio){
-      var pr = audio.play();
-      if(pr && pr.catch) pr.catch(function(){});
+    playSong();   /* أول ضغطة من الزوار = سماح المتصفح بالصوت */
+  });
       setPlaying(true);
     }
   });
@@ -482,7 +480,8 @@ h2.script{font-size:29px}
   var album = document.getElementById('album');
   var missing = document.getElementById('songMissing');
   var src = (S.src || '').trim();
-  var audio = null, playing = false;
+  var b64urls = S.b64 ? (Array.isArray(S.b64) ? S.b64 : [S.b64]) : [];
+  var audio = null, playing = false, loading = false;
 
   function setPlayIcon(isPlaying){
     var ic = document.getElementById('playicon');
@@ -512,32 +511,51 @@ h2.script{font-size:29px}
     if(!d || !isFinite(d)) return;
     prog.style.width = Math.min(100, (audio.currentTime / d) * 100).toFixed(1) + '%';
   }
-  if(src){
-    audio = new Audio();
-    audio.src = src;
-    audio.preload = 'auto';
+  function wire(){
     audio.addEventListener('timeupdate', updateProg);
     audio.addEventListener('ended', function(){ setPlaying(false); if(prog) prog.style.width = '0%'; });
     audio.addEventListener('error', showMissing);
     if(missing) missing.style.display = 'none';
-  } else {
-    showMissing();
+    if(playBtn) playBtn.classList.remove('off');
   }
-
-  function toggle(){
-    if(!audio){ showMissing(); return; }
-    if(playing){
-      audio.pause();
-      setPlaying(false);
-    } else {
+  function b64ToAudio(text){
+    var bin = atob(text.replace(/\s+/g, ''));
+    var len = bin.length, buf = new Uint8Array(len);
+    for(var i = 0; i < len; i++) buf[i] = bin.charCodeAt(i);
+    return new Audio(URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' })));
+  }
+  /* الأغنية بتتحمّل أول ما حد يحتاجها بس، عشان الصفحة تفضل خفيفة */
+  function ensureAudio(cb){
+    if(audio) return cb();
+    if(src){ audio = new Audio(src); wire(); return cb(); }
+    if(!b64urls.length){ showMissing(); return; }
+    if(loading) return;
+    loading = true;
+    Promise.all(b64urls.map(function(u){
+      return fetch(u).then(function(r){ return r.text(); });
+    })).then(function(parts){
+      audio = b64ToAudio(parts.join(''));
+      wire();
+      loading = false;
+      cb();
+    }).catch(function(){ loading = false; showMissing(); });
+  }
+  function playSong(){
+    ensureAudio(function(){
       var pr = audio.play();
       if(pr && pr.catch) pr.catch(function(){ showMissing(); });
       setPlaying(true);
-      if(missing) missing.style.display = 'none';
-    }
+    });
   }
+  function pauseSong(){
+    if(audio) audio.pause();
+    setPlaying(false);
+  }
+  function toggle(){ playing ? pauseSong() : playSong(); }
+
   if(fab) fab.addEventListener('click', toggle);
   if(playBtn) playBtn.addEventListener('click', toggle);
+  if(!src && !b64urls.length) showMissing();
 
   document.addEventListener('visibilitychange', function(){
     if(document.hidden && audio && playing){ audio.pause(); setPlaying(false); }
